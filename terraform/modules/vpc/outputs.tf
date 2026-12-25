@@ -38,3 +38,13 @@ output "internet_gateway_id" {
   description = "ID of the Internet Gateway"
   value       = aws_internet_gateway.this.id
 }
+
+output "nat_gateway_ids" {
+  description = "IDs of NAT Gateways"
+  value       = [for nat in aws_nat_gateway.this : nat.id]
+}
+
+output "nat_gateway_public_ips" {
+  description = "Public IP addresses assigned to NAT Gateways"
+  value       = [for eip in aws_eip.nat : eip.public_ip]
+}
