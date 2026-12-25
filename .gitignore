@@ -1,0 +1,34 @@
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Keep Terraform dependency lock files tracked
+# Do not ignore .terraform.lock.hcl
+
+# Sensitive files
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+credentials
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
