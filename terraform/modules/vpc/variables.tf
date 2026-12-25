@@ -50,3 +50,9 @@ variable "private_subnet_cidrs" {
   }
 }
 
+variable "enable_nat_gateway" {
+  description = "Whether to create NAT Gateways for private subnet internet access"
+  type        = bool
+  default     = false
+}
+
