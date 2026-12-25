@@ -19,6 +19,11 @@ variable "availability_zones" {
   description = "Availability Zones where subnets will be created"
   type        = list(string)
   default     = []
+
+  validation {
+    condition     = length(var.availability_zones) > 0
+    error_message = "At least one Availability Zone must be provided."
+  }
 }
 
 variable "public_subnet_cidrs" {
