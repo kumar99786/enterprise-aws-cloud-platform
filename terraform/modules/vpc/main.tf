@@ -109,3 +109,39 @@ resource "aws_route_table_association" "private" {
   subnet_id      = each.value.id
   route_table_id = aws_route_table.private[each.key].id
 }
+
+# Elastic IP for NAT Gateways
+resource "aws_eip" "nat" {
+  for_each = var.enable_nat_gateway ? aws_subnet.public : {}
+
+  domain = "vpc"
+
+  tags = merge(var.tags, {
+    Name = "${var.vpc_name}-nat-eip-${each.key}"
+  })
+
+  depends_on = [aws_internet_gateway.this]
+}
+
+# NAT Gateways
+resource "aws_nat_gateway" "this" {
+  for_each = var.enable_nat_gateway ? aws_subnet.public : {}
+
+  allocation_id = aws_eip.nat[each.key].id
+  subnet_id     = each.value.id
+
+  tags = merge(var.tags, {
+    Name = "${var.vpc_name}-nat-${each.key}"
+  })
+
+  depends_on = [aws_internet_gateway.this]
+}
+
+# Default route from private route tables to NAT Gateways
+resource "aws_route" "private_nat" {
+  for_each = var.enable_nat_gateway ? aws_route_table.private : {}
+
+  route_table_id         = each.value.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.this[each.key].id
+}
